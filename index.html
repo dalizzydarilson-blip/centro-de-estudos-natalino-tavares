@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Centro de Estudos de Natalino Tavares</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  margin: 0;
+  padding: 20px;
+}
+.container {
+  max-width: 600px;
+  margin: auto;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px #ccc;
+}
+h1 {
+  color: #1e3a8a;
+  text-align: center;
+}
+p {
+  text-align: center;
+  color: #555;
+}
+input, select, button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  font-size: 16px;
+}
+input, select {
+  border: 1px solid #aaa;
+}
+button {
+  background: #1e3a8a;
+  color: white;
+  border: none;
+  font-weight: bold;
+}
+#resultado {
+  margin-top: 20px;
+  text-align: center;
+  color: #166534;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Centro de Estudos de Natalino Tavares</h1>
+
+<p>Bem-vindo à nossa plataforma de preparação para exames!</p>
+
+<h3>Identificação do aluno</h3>
+
+<input id="nome" placeholder="Escreva o seu nome completo">
+
+<h3>Escolha a disciplina</h3>
+
+<select id="disciplina">
+<option value="">Selecionar disciplina</option>
+<option>História</option>
+<option>Português</option>
+<option>Matemática</option>
+<option>Biologia</option>
+<option>Física</option>
+<option>Química</option>
+<option>Geografia</option>
+<option>Inglês</option>
+</select>
+
+<button onclick="entrar()">Entrar nos estudos</button>
+
+<div id="resultado"></div>
+
+</div>
+
+<script>
+function entrar() {
+  let nome = document.getElementById("nome").value.trim();
+  let disciplina = document.getElementById("disciplina").value;
+
+  if (!nome || !disciplina) {
+    alert("Preencha o seu nome e escolha uma disciplina.");
+    return;
+  }
+
+  document.getElementById("resultado").innerHTML =
+    "Bem-vindo, " + nome +
+    "!<br>Disciplina escolhida: " + disciplina +
+    "<br>Prepare-se para estudar!";
+}
+</script>
+
+</body>
+</html>
