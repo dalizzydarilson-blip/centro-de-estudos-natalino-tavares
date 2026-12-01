@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Centro de Estudos de Natalino Tavares</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f1f5f9;
+  color:#172554;
+}
+header{
+  background:#1e3a8a;
+  color:white;
+  text-align:center;
+  padding:25px 12px;
+}
+header h1{margin:5px;font-size:24px}
+header p{margin:8px}
+.container{
+  max-width:700px;
+  margin:25px auto;
+  padding:15px;
+}
+.card{
+  background:white;
+  padding:22px;
+  border-radius:12px;
+  box-shadow:0 3px 12px #0001;
+  margin-bottom:18px;
+}
+input,select{
+  width:100%;
+  padding:13px;
+  margin:10px 0;
+  border:1px solid #cbd5e1;
+  border-radius:7px;
+  font-size:16px;
+}
+button{
+  width:100%;
+  padding:14px;
+  background:#2563eb;
+  color:white;
+  border:0;
+  border-radius:7px;
+  font-size:16px;
+  margin-top:12px;
+  cursor:pointer;
+}
+button:hover{background:#1e40af}
+.question{
+  border-bottom:1px solid #ddd;
+  padding:15px 0;
+}
+.option{
+  display:block;
+  padding:12px;
+  margin:8px 0;
+  background:#f1f5f9;
+  border-radius:7px;
+  cursor:pointer;
+}
+.option input{width:auto;margin-right:8px}
+.hidden{display:none}
+#resultado{
+  text-align:center;
+  padding:20px;
+  background:#dcfce7;
+  border-radius:10px;
+  margin-top:20px;
+}
+footer{
+  text-align:center;
+  padding:20px;
+  color:#64748b;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Centro de Estudos de Natalino Tavares</h1>
+<p>Aprender hoje para vencer amanhã!</p>
+</header>
+
+<div class="container">
+
+<section class="card" id="inicio">
+<h2>Bem-vindo à plataforma!</h2>
+<p>Preencha os seus dados para começar a estudar.</p>
+
+<label>Nome completo do aluno:</label>
+<input id="nome" placeholder="Digite o seu nome">
+
+<label>Escolha a disciplina:</label>
+<select id="disciplina">
+<option>História</option>
+<option>Português</option>
+<option>Matemática</option>
+<option>Biologia</option>
+<option>Geografia</option>
+<option>Física</option>
+<option>Química</option>
+</select>
+
+<button onclick="iniciar()">ENTRAR E COMEÇAR</button>
+</section>
+
+<section class="card hidden" id="teste">
+<h2>História</h2>
+<h3>Teste: Revolução Bolchevique de 1917</h3>
+<p>Responda às 20 perguntas. Cada pergunta vale 1 valor.</p>
+
+<form id="formulario">
+<div id="perguntas"></div>
+<button type="button" onclick="corrigir()">TERMINAR E VER NOTA</button>
+</form>
+
+<div id="resultado" class="hidden"></div>
+</section>
+
+<section class="card hidden" id="historico">
+<h2>Resultados guardados neste dispositivo</h2>
+<div id="lista"></div>
+<button onclick="exportar()">DESCARREGAR PAUTA (CSV)</button>
+</section>
+
+</div>
+
+<footer>
+Centro de Estudos de Natalino Tavares © 2026
+</footer>
+
+<script>
+
+const questoes = [
+{
+p:"Em que ano aconteceu a Revolução Bolchevique?",
+o:["1905","1917","1920","1945"],r:1
+},
+{
+p:"Em que país aconteceu a Revolução Bolchevique?",
+o:["França","Alemanha","Rússia","Inglaterra"],r:2
+},
+{
+p:"Quem foi o principal líder dos bolcheviques?",
+o:["Lenine","Staline","Hitler","Napoleão"],r:0
+},
+{
+p:"Qual era o nome do partido liderado por Lenine?",
+o:["Partido Bolchevique","Partido Liberal","Partido Conservador","Partido Fascista"],r:0
+},
+{
+p:"Qual era a capital da Rússia na época da revolução?",
+o:["Moscovo","Petrogrado","Kiev","Varsóvia"],r:1
+},
+{
+p:"Quem governava a Rússia antes da Revolução de Fevereiro de 1917?",
+o:["Lenine","Nicolau II","Staline","Kerensky"],r:1
+},
+{
+p:"Qual era o título do governante russo?",
+o:["Presidente","Imperador romano","Czar","Primeiro-ministro"],r:2
+},
+{
+p:"Qual foi uma das principais causas da revolução?",
+o:["Desigualdade social","Excesso de riqueza para todos","Paz mundial","Industrialização inexistente"],r:0
+},
+{
+p:"Que acontecimento enfraqueceu bastante o governo russo?",
+o:["Primeira Guerra Mundial","Segunda Guerra Mundial","Guerra Fria","Guerra do Vietname"],r:0
+},
+{
+p:"Qual era uma das principais reivindicações populares?",
+o:["Pão, paz e terra","Mais guerras","Mais impostos","Fim da agricultura"],r:0
+},
+{
+p:"Em que mês ocorreu a Revolução de Fevereiro no calendário juliano?",
+o:["Janeiro","Fevereiro","Março","Outubro"],r:1
+},
+{
+p:"Quem assumiu o poder depois da queda do czar em Fevereiro de 1917?",
+o:["Governo Provisório","Lenine imediatamente","Staline","Napoleão"],r:0
+},
+{
+p:"Quem liderou o Governo Provisório durante parte de 1917?",
+o:["Kerensky","Lenine","Trotsky","Nicolau II"],r:0
+},
+{
+p:"Em que mês ocorreu a Revolução Bolchevique no calendário juliano?",
+o:["Janeiro","Abril","Outubro","Dezembro"],r:2
+},
+{
+p:"Qual era o principal objetivo dos bolcheviques?",
+o:["Conquistar o poder e transformar a sociedade","Restaurar a monarquia","Aumentar o poder do czar","Criar uma colónia"],r:0
+},
+{
+p:"Qual foi o resultado da Revolução de Outubro?",
+o:["Tomada do poder pelos bolcheviques","Regresso do czar","Vitória da Alemanha","Fim da Rússia"],r:0
+},
+{
+p:"Quem foi um importante dirigente militar dos bolcheviques?",
+o:["Leon Trotsky","Winston Churchill","Napoleão","Mussolini"],r:0
+},
+{
+p:"Que tipo de governo foi estabelecido pelos bolcheviques?",
+o:["Governo soviético","Monarquia absoluta","Governo colonial","Ditadura militar czarista"],r:0
+},
+{
+p:"Em que ano foi criada a União Soviética?",
+o:["1914","1917","1922","1945"],r:2
+},
+{
+p:"Qual foi uma consequência da Revolução Russa?",
+o:["Estabelecimento de um Estado socialista","Restauração imediata do czarismo","Independência da França","Fim da agricultura"],r:0
+}
+];
+
+let aluno="";
+let materia="";
+let terminado=false;
+
+function iniciar(){
+aluno=document.getElementById("nome").value.trim();
+materia=document.getElementById("disciplina").value;
+
+if(!aluno){
+alert("Digite o nome completo do aluno!");
+return;
+}
+
+if(materia!=="História"){
+alert("Este primeiro teste está disponível apenas para História.");
+return;
+}
+
+document.getElementById("inicio").classList.add("hidden");
+document.getElementById("teste").classList.remove("hidden");
+
+mostrarPerguntas();
+}
+
+function mostrarPerguntas(){
+let html="";
+
+questoes.forEach((q,i)=>{
+html+=`
+<div class="question">
+<strong>${i+1}. ${q.p}</strong>
+${q.o.map((op,j)=>`
+<label class="option">
+<input type="radio" name="q${i}" value="${j}">
+${String.fromCharCode(65+j)}. ${op}
+</label>
+`).join("")}
+</div>`;
+});
+
+document.getElementById("perguntas").innerHTML=html;
+}
+
+function corrigir(){
+
+if(terminado)return;
+
+for(let i=0;i<questoes.length;i++){
+if(!document.querySelector('input[name="q'+i+'"]:checked')){
+alert("Responda à pergunta "+(i+1)+" antes de terminar.");
+return;
+}
+}
+
+let pontos=0;
+
+questoes.forEach((q,i)=>{
+let resposta=document.querySelector('input[name="q'+i+'"]:checked');
+if(Number(resposta.value)===q.r){
+pontos++;
+}
+});
+
+let nota=pontos;
+
+let classificacao=
+nota>=18?"Excelente desempenho!":
+nota>=14?"Muito bom!":
+nota>=10?"Bom esforço!":
+"Continue a estudar e a praticar!";
+
+let resultado={
+nome:aluno,
+disciplina:materia,
+nota:nota,
+data:new Date().toLocaleString("pt-PT")
+};
+
+let historico=JSON.parse(localStorage.getItem("resultados")||"[]");
+historico.push(resultado);
+localStorage.setItem("resultados",JSON.stringify(historico));
+
+terminado=true;
+
+document.getElementById("resultado").classList.remove("hidden");
+
+document.getElementById("resultado").innerHTML=`
+<h2>Resultado do aluno</h2>
+<p><strong>Nome:</strong> ${aluno}</p>
+<p><strong>Disciplina:</strong> ${materia}</p>
+<h1>${nota}/20 valores</h1>
+<h3>${classificacao}</h3>
+<p>Acertos: ${pontos} de 20 perguntas.</p>
+<button onclick="location.reload()">NOVO ALUNO</button>
+`;
+
+document.getElementById("formulario").querySelectorAll("input").forEach(x=>x.disabled=true);
+
+mostrarHistorico();
+}
+
+function mostrarHistorico(){
+let dados=JSON.parse(localStorage.getItem("resultados")||"[]");
+
+document.getElementById("historico").classList.remove("hidden");
+
+document.getElementById("lista").innerHTML=dados.map(x=>`
+<p><strong>${x.nome}</strong><br>
+${x.disciplina}: ${x.nota}/20 valores<br>
+<small>${x.data}</small></p><hr>
+`).join("");
+}
+
+function exportar(){
+let dados=JSON.parse(localStorage.getItem("resultados")||"[]");
+
+if(!dados.length){
+alert("Ainda não existem resultados.");
+return;
+}
+
+let csv="Nome,Disciplina,Nota,Data\n";
+
+dados.forEach(x=>{
+csv+=`"${x.nome}","${x.disciplina}",${x.nota},"${x.data}"\n`;
+});
+
+let ficheiro=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"});
+let link=document.createElement("a");
+link.href=URL.createObjectURL(ficheiro);
+link.download="pauta-centro-de-estudos.csv";
+link.click();
+URL.revokeObjectURL(link.href);
+}
+
+</script>
+</body>
+</html>
